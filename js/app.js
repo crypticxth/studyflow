@@ -281,11 +281,11 @@ function checkAnswer(userAnswerOverride = null) {
   if (state.answered || !state.currentTask) return;
   
   let userAnswer;
-  if (userAnswerOverride !== null) {
-    userAnswer = userAnswerOverride;
+  if (userAnswerOverride !== null && typeof userAnswerOverride !== 'object') {
+    userAnswer = String(userAnswerOverride);
   } else {
     const input = document.getElementById('answer-input');
-    userAnswer = input.value.trim();
+    userAnswer = input ? input.value.trim() : '';
   }
   
   if (!userAnswer) return;
@@ -446,11 +446,11 @@ function blitzSubmit(userAnswerOverride = null) {
   if (!state.blitzRunning || !state.blitzCurrentTask) return;
 
   let userAnswer;
-  if (userAnswerOverride !== null) {
-    userAnswer = userAnswerOverride;
+  if (userAnswerOverride !== null && typeof userAnswerOverride !== 'object') {
+    userAnswer = String(userAnswerOverride);
   } else {
     const input = document.getElementById('blitz-answer-input');
-    userAnswer = input.value.trim();
+    userAnswer = input ? input.value.trim() : '';
     if (!userAnswer) return;
   }
 
@@ -831,7 +831,7 @@ function wirePractice() {
   document.getElementById('btn-back-practice').addEventListener('click', exitPractice);
 
   // Check answer
-  document.getElementById('btn-check').addEventListener('click', checkAnswer);
+  document.getElementById('btn-check').addEventListener('click', () => checkAnswer());
 
   // Enter key to submit
   document.getElementById('answer-input').addEventListener('keydown', (e) => {
@@ -940,7 +940,7 @@ function wireBlitz() {
     }
   });
 
-  document.getElementById('btn-blitz-submit').addEventListener('click', blitzSubmit);
+  document.getElementById('btn-blitz-submit').addEventListener('click', () => blitzSubmit());
 
   document.getElementById('blitz-answer-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
