@@ -1,0 +1,18 @@
+# Ignore git and VCS files
+.git
+.gitignore
+
+# Ignore Docker configurations
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Ignore development/test scripts
+verify-generators.js
+package.json
+package-lock.json
+
+# Ignore system files
+Thumbs.db
+desktop.ini
+.DS_Store

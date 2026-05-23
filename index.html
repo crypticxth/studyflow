@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudyFlow – Interaktiver Trainer für den Realschulabschluss (Hessen Externenprüfung). Übe Mathe, Deutsch, Bio und Chemie mit sofortigem Feedback." />
+  <meta name="theme-color" content="#0a0e1a" />
+  <title>StudyFlow – Trainer für den Realschulabschluss</title>
+
+  <!-- Google Fonts: Inter 400/500/600/700 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- FLOATING XP CONTAINER -->
+  <div id="xp-float-container" aria-hidden="true"></div>
+
+  <!-- ACHIEVEMENT TOAST CONTAINER -->
+  <div id="achievement-toast-container" aria-hidden="true"></div>
+
+  <!-- LEVEL UP OVERLAY -->
+  <div id="level-up-overlay" class="level-up-overlay hidden" aria-hidden="true">
+    <div class="level-up-content">
+      <div class="level-up-icon">⭐</div>
+      <div class="level-up-text">LEVEL UP!</div>
+      <div id="level-up-number" class="level-up-number">2</div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION WRAPPER -->
+  <div id="app" class="app-container">
+
+    <!-- ─────────────────────────── DASHBOARD VIEW ─────────────────────────── -->
+    <section id="view-dashboard" class="view" aria-label="Dashboard">
+
+      <!-- App header -->
+      <header class="dashboard-header">
+        <div class="header-brand">
+          <h1 class="app-title">
+            <span class="title-icon">🎓</span>
+            StudyFlow
+          </h1>
+          <p class="app-subtitle">Your interactive trainer for the Realschulabschluss (Hessen)</p>
+        </div>
+
+        <!-- XP / Level bar -->
+        <div id="level-bar-container" class="level-bar-container">
+          <div class="level-badge">
+            <span class="level-badge-icon">⭐</span>
+            <span id="level-number" class="level-number">1</span>
+          </div>
+          <div class="level-bar-track">
+            <div id="level-bar-fill" class="level-bar-fill" style="width: 0%"></div>
+          </div>
+          <span id="level-xp-text" class="level-xp-text">0 / 100 XP</span>
+        </div>
+
+        <!-- Global nav -->
+        <nav class="header-nav" aria-label="Main navigation">
+          <button id="btn-nav-review" class="btn btn-ghost btn-review hidden" type="button">
+            <span class="btn-icon">🔁</span>
+            Review (<span id="review-count">0</span>)
+          </button>
+          <button id="btn-nav-blitz" class="btn btn-blitz" type="button">
+            <span class="btn-icon">⚡</span>
+            Blitz
+          </button>
+          <button id="btn-nav-stats" class="btn btn-ghost" type="button">
+            <span class="btn-icon">📊</span>
+            Stats
+          </button>
+          <button id="btn-nav-exam" class="btn btn-primary" type="button">
+            <span class="btn-icon">📝</span>
+            Exam Mode
+          </button>
+        </nav>
+
+        <!-- Daily streak + sound toggle -->
+        <div class="header-extras">
+          <div id="daily-streak-badge" class="daily-streak-badge" title="Daily Streak">
+            📅 <span id="daily-streak-count">0</span> day streak
+          </div>
+          <button id="btn-sound-toggle" class="btn btn-icon-only" type="button" title="Toggle Sound">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Subject Tabs Navigation -->
+      <div class="subject-tabs-container">
+        <nav id="subject-tabs" class="subject-tabs" aria-label="Subject filter">
+          <button class="tab-btn active" data-subject="all" type="button">All Subjects</button>
+          <button class="tab-btn" data-subject="math" type="button">📐 Math</button>
+          <button class="tab-btn" data-subject="german" type="button">✍️ German</button>
+          <button class="tab-btn" data-subject="biology" type="button">🌿 Biology</button>
+          <button class="tab-btn" data-subject="chemistry" type="button">🧪 Chemistry</button>
+          <button class="tab-btn" data-subject="geography" type="button">🌍 Geography</button>
+        </nav>
+      </div>
+
+      <!-- Topic card grid -->
+      <div id="topic-grid" class="topic-grid" role="list" aria-label="Topics"></div>
+
+    </section>
+
+    <!-- ─────────────────────────── PRACTICE VIEW ─────────────────────────── -->
+    <section id="view-practice" class="view hidden" aria-label="Practice">
+
+      <!-- Top bar -->
+      <div class="practice-topbar">
+        <button id="btn-back-practice" class="btn btn-ghost btn-back" type="button" aria-label="Back to dashboard">
+          ← Back
+        </button>
+        <div class="practice-topbar-right">
+          <div id="xp-indicator" class="xp-indicator" aria-live="polite"></div>
+          <div id="streak-counter" class="streak-badge" aria-live="polite">
+            🔥 <span id="streak-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic info + difficulty selector -->
+      <div class="practice-header">
+        <h2 id="practice-topic-title" class="practice-title"></h2>
+        <p id="practice-topic-desc" class="practice-description"></p>
+
+        <!-- Difficulty selector (pill radio group) -->
+        <fieldset id="difficulty-selector" class="difficulty-selector" aria-label="Difficulty">
+          <legend class="sr-only">Difficulty</legend>
+          <label class="diff-pill">
+            <input type="radio" name="difficulty" value="leicht" checked />
+            <span>Leicht <small class="xp-label">+10 XP</small></span>
+          </label>
+          <label class="diff-pill">
+            <input type="radio" name="difficulty" value="mittel" />
+            <span>Mittel <small class="xp-label">+25 XP</small></span>
+          </label>
+          <label class="diff-pill">
+            <input type="radio" name="difficulty" value="schwer" />
+            <span>Schwer <small class="xp-label">+50 XP</small></span>
+          </label>
+        </fieldset>
+      </div>
+
+      <!-- Task card -->
+      <div id="task-card" class="task-card glass-card">
+        <div id="task-question" class="task-question" aria-live="polite"></div>
+
+        <!-- Multiple Choice Container -->
+        <div id="multiple-choice-container" class="multiple-choice-container hidden" role="group" aria-label="Answer options"></div>
+
+        <div class="answer-row" id="answer-row">
+          <div class="input-wrapper">
+            <input
+              id="answer-input"
+              class="answer-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Your answer…"
+              aria-label="Answer"
+            />
+            <span id="answer-unit" class="answer-unit"></span>
+          </div>
+          <button id="btn-check" class="btn btn-primary" type="button">
+            Check <kbd class="kbd-hint">↵</kbd>
+          </button>
+        </div>
+
+        <div id="feedback-area" class="feedback-area hidden" aria-live="assertive"></div>
+
+        <div class="action-row">
+          <button id="btn-hint" class="btn btn-ghost" type="button">💡 Hint</button>
+          <button id="btn-show-solution" class="btn btn-ghost" type="button">📖 Solution</button>
+          <button id="btn-next" class="btn btn-primary hidden" type="button">
+            Next →
+          </button>
+        </div>
+
+        <div id="hint-panel" class="hint-panel hidden" aria-live="polite"></div>
+
+        <div id="solution-panel" class="solution-panel hidden">
+          <h3 class="solution-heading">Step-by-step solution</h3>
+          <ol id="solution-steps" class="solution-steps"></ol>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────────────── BLITZ VIEW ─────────────────────────── -->
+    <section id="view-blitz" class="view hidden" aria-label="Blitz Mode">
+
+      <!-- BLITZ SETUP -->
+      <div id="blitz-setup" class="blitz-setup">
+        <div class="practice-topbar">
+          <button id="btn-back-blitz" class="btn btn-ghost btn-back" type="button">← Back</button>
+        </div>
+
+        <div class="blitz-intro">
+          <div class="blitz-icon">⚡</div>
+          <h2 class="section-title blitz-title">Blitz Mode</h2>
+          <p class="section-desc">Solve as many tasks as possible in <strong>60 seconds</strong>!<br>Only easy tasks – speed is key!</p>
+          <div class="blitz-best">
+            🏆 Personal Best: <span id="blitz-best-score">0</span>
+          </div>
+          <div class="blitz-settings">
+            <div class="setting-group">
+              <label for="blitz-subject-select">Subject</label>
+              <select id="blitz-subject-select" class="setting-input select-input">
+                <option value="all">All Subjects</option>
+                <option value="math">Mathematics</option>
+                <option value="german">German</option>
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="geography">Geography</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-start-blitz" class="btn btn-blitz btn-lg" type="button">⚡ Start Blitz!</button>
+        </div>
+      </div>
+
+      <!-- BLITZ IN-PROGRESS -->
+      <div id="blitz-active" class="blitz-active hidden">
+        <div class="blitz-topbar">
+          <div id="blitz-timer" class="blitz-timer">60</div>
+          <div class="blitz-score-display">
+            <span id="blitz-score">0</span>
+            <small>correct</small>
+          </div>
+        </div>
+
+        <div class="blitz-progress-track">
+          <div id="blitz-progress-bar" class="blitz-progress-fill" style="width: 100%"></div>
+        </div>
+
+        <div id="blitz-task-card" class="task-card glass-card blitz-card">
+          <div id="blitz-question" class="task-question"></div>
+          <!-- Multiple Choice Container -->
+          <div id="blitz-multiple-choice-container" class="multiple-choice-container hidden" role="group" aria-label="Answer options"></div>
+
+          <div class="answer-row" id="blitz-answer-row">
+            <div class="input-wrapper">
+              <input
+                id="blitz-answer-input"
+                class="answer-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Answer…"
+                aria-label="Blitz Answer"
+              />
+              <span id="blitz-answer-unit" class="answer-unit"></span>
+            </div>
+            <button id="btn-blitz-submit" class="btn btn-blitz" type="button">Go! ↵</button>
+          </div>
+          <div id="blitz-feedback" class="blitz-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- BLITZ RESULTS -->
+      <div id="blitz-results" class="blitz-results hidden">
+        <div class="blitz-results-card glass-card">
+          <div class="blitz-icon">⚡</div>
+          <h2 class="section-title">Blitz Complete!</h2>
+          <div id="blitz-final-score" class="blitz-final-score">0</div>
+          <p class="blitz-final-label">tasks solved correctly</p>
+          <div id="blitz-result-meta" class="blitz-result-meta"></div>
+          <div id="blitz-xp-earned" class="blitz-xp-earned"></div>
+          <div class="results-actions">
+            <button id="btn-blitz-retry" class="btn btn-blitz" type="button">⚡ Again!</button>
+            <button id="btn-blitz-home" class="btn btn-ghost" type="button">← Dashboard</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────────────── EXAM VIEW ─────────────────────────── -->
+    <section id="view-exam" class="view hidden" aria-label="Exam">
+
+      <!-- EXAM SETUP SUB-VIEW -->
+      <div id="exam-setup" class="exam-setup">
+        <div class="practice-topbar">
+          <button id="btn-back-exam" class="btn btn-ghost btn-back" type="button" aria-label="Back to dashboard">
+            ← Back
+          </button>
+        </div>
+
+        <h2 class="section-title">📝 Exam Mode</h2>
+        <p class="section-desc">Select topics, set question count & time limit, then start your mock exam.</p>
+
+        <fieldset id="exam-topic-selection" class="exam-topic-selection" aria-label="Select topics">
+          <legend>Topics</legend>
+          <div id="exam-topic-checkboxes" class="checkbox-grid"></div>
+          <label class="checkbox-label select-all-label">
+            <input type="checkbox" id="exam-select-all" />
+            <span>Select all</span>
+          </label>
+        </fieldset>
+
+        <div class="exam-settings">
+          <div class="setting-group">
+            <label for="exam-question-count">Questions</label>
+            <input id="exam-question-count" type="number" min="5" max="50" value="20" class="setting-input" />
+          </div>
+          <div class="setting-group">
+            <label for="exam-time-limit">Time limit (min)</label>
+            <input id="exam-time-limit" type="number" min="5" max="120" value="45" class="setting-input" />
+          </div>
+        </div>
+
+        <button id="btn-start-exam" class="btn btn-primary btn-lg" type="button">Start Exam</button>
+      </div>
+
+      <!-- EXAM IN-PROGRESS SUB-VIEW -->
+      <div id="exam-progress" class="exam-progress hidden">
+        <div class="exam-topbar">
+          <div id="exam-timer" class="exam-timer" aria-live="polite">45:00</div>
+          <div class="exam-progress-info">
+            <span id="exam-question-num">1</span> / <span id="exam-question-total">20</span>
+          </div>
+        </div>
+        <div class="progress-bar-track">
+          <div id="exam-progress-bar" class="progress-bar-fill" style="width:0%"></div>
+        </div>
+
+        <div id="exam-task-card" class="task-card glass-card">
+          <div id="exam-question" class="task-question"></div>
+          <!-- Multiple Choice Container -->
+          <div id="exam-multiple-choice-container" class="multiple-choice-container hidden" role="group" aria-label="Answer options"></div>
+
+          <div class="answer-row" id="exam-answer-row">
+            <div class="input-wrapper">
+              <input
+                id="exam-answer-input"
+                class="answer-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Your answer…"
+                aria-label="Answer"
+              />
+              <span id="exam-answer-unit" class="answer-unit"></span>
+            </div>
+            <button id="btn-exam-next" class="btn btn-primary" type="button">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM RESULTS SUB-VIEW -->
+      <div id="exam-results" class="exam-results hidden">
+        <h2 class="section-title">🏆 Exam Results</h2>
+        <div class="results-score-card glass-card">
+          <div id="results-score" class="results-score">0%</div>
+          <p id="results-summary" class="results-summary"></p>
+          <div class="results-meta">
+            <span id="results-correct">0</span> correct &middot;
+            <span id="results-total">0</span> questions &middot;
+            <span id="results-time">00:00</span>
+          </div>
+        </div>
+        <table id="results-breakdown" class="results-table">
+          <thead><tr><th>Topic</th><th>Correct</th><th>Total</th><th>%</th></tr></thead>
+          <tbody id="results-breakdown-body"></tbody>
+        </table>
+        <div class="results-actions">
+          <button id="btn-exam-retry" class="btn btn-ghost" type="button">🔄 Retry</button>
+          <button id="btn-exam-home" class="btn btn-primary" type="button">← Dashboard</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────────────── STATS VIEW ─────────────────────────── -->
+    <section id="view-stats" class="view hidden" aria-label="Statistics">
+      <div class="practice-topbar">
+        <button id="btn-back-stats" class="btn btn-ghost btn-back" type="button" aria-label="Back to dashboard">
+          ← Back
+        </button>
+      </div>
+
+      <h2 class="section-title">📊 Your Statistics</h2>
+
+      <!-- Overall stats cards -->
+      <div id="stats-overview" class="stats-overview">
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-total-solved">0</div>
+          <div class="stat-label">Tasks Solved</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-best-streak">0</div>
+          <div class="stat-label">Best Streak 🔥</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-total-xp">0</div>
+          <div class="stat-label">Total XP ⭐</div>
+        </div>
+      </div>
+
+      <!-- XP Distribution by Subject -->
+      <h3 class="subsection-title">XP Distribution by Subject</h3>
+      <div class="xp-distribution-card glass-card" style="padding: 20px; margin-bottom: 30px; width: 100%;">
+        <div id="stats-xp-distribution" class="stats-xp-distribution" style="display: flex; flex-direction: column; gap: 15px;"></div>
+      </div>
+
+      <!-- Achievements -->
+      <h3 class="subsection-title">🏆 Achievements</h3>
+      <div id="stats-achievements" class="achievements-grid"></div>
+
+      <!-- Per-topic progress -->
+      <h3 class="subsection-title">Per-Topic Progress</h3>
+      <div id="stats-topics" class="stats-topics"></div>
+
+      <!-- Exam history -->
+      <h3 class="subsection-title">Exam History</h3>
+      <div id="stats-exams" class="stats-exams"></div>
+
+      <!-- Reset -->
+      <div class="stats-footer">
+        <button id="btn-reset-progress" class="btn btn-ghost btn-danger" type="button">🗑️ Reset All Progress</button>
+      </div>
+    </section>
+
+  </div><!-- /#app -->
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <p>StudyFlow v4.0.0 &middot; Realschulabschluss Hessen &middot; Externenprüfung Trainer</p>
+  </footer>
+
+  <!-- Entry point (ES module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
