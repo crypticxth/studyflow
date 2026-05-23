@@ -1,6 +1,6 @@
 /**
- * Biology Genetics (Genetik) Task Generator
- * Covers: DNA-Basenpaarung, Mitose vs. Meiose, Mendelsche Regeln.
+ * Biology Genetics (Genetik) Task Generator (v4.1)
+ * Covers: DNA-Basenpaarung, RNA-Unterschiede, Mitose vs. Meiose, Mendelsche Regeln, Erbkrankheiten.
  */
 
 const BASE_PAIRS = {
@@ -9,6 +9,50 @@ const BASE_PAIRS = {
   Cytosin: "Guanin",
   Guanin: "Cytosin"
 };
+
+const LEICHT_TEMPLATES = [
+  {
+    q: "Welche komplementäre DNA-Base bindet im Doppelstrang fest an Adenin?",
+    ans: "Thymin",
+    opt: ["Adenin", "Thymin", "Cytosin", "Guanin"],
+    explanation: "Adenin paart sich in der DNA immer über zwei Wasserstoffbrückenbindungen mit Thymin (A-T)."
+  },
+  {
+    q: "Welche komplementäre DNA-Base bindet im Doppelstrang fest an Cytosin?",
+    ans: "Guanin",
+    opt: ["Adenin", "Thymin", "Cytosin", "Guanin"],
+    explanation: "Cytosin paart sich in der DNA immer über drei Wasserstoffbrückenbindungen mit Guanin (C-G)."
+  },
+  {
+    q: "Welche komplementäre DNA-Base bindet im Doppelstrang fest an Thymin?",
+    ans: "Adenin",
+    opt: ["Adenin", "Thymin", "Cytosin", "Guanin"],
+    explanation: "Thymin paart sich in der DNA immer mit Adenin (T-A)."
+  },
+  {
+    q: "Welche komplementäre DNA-Base bindet im Doppelstrang fest an Guanin?",
+    ans: "Cytosin",
+    opt: ["Adenin", "Thymin", "Cytosin", "Guanin"],
+    explanation: "Guanin paart sich in der DNA immer mit Cytosin (G-C)."
+  },
+  {
+    q: "Welche Base kommt in der RNA vor, ersetzt dort aber das Thymin der DNA?",
+    ans: "Uracil",
+    opt: ["Uracil", "Adenin", "Cytosin", "Guanin"],
+    explanation: "In der RNA (Ribonukleinsäure) ist die Base Thymin durch Uracil ersetzt. Uracil paart sich dort mit Adenin."
+  },
+  {
+    q: "Aus welchen drei Bestandteilen setzt sich ein Nukleotid (Baustein der DNA) zusammen?",
+    ans: "Phosphatrest, Desoxyribose (Zucker), organische Base",
+    opt: [
+      "Phosphatrest, Desoxyribose (Zucker), organische Base",
+      "Proteine, Lipide, Aminosäuren",
+      "Zellkern, Ribosom, Membran",
+      "Glucose, Sauerstoff, Wasser"
+    ],
+    explanation: "Jedes Nukleotid der DNA besteht aus einem Phosphorsäurerest (Phosphat), dem Zucker Desoxyribose und einer der vier Basen (A, T, C, G)."
+  }
+];
 
 const MITOSIS_MEIOSIS_QUESTIONS = [
   {
@@ -33,6 +77,29 @@ const MITOSIS_MEIOSIS_QUESTIONS = [
     ans: "Metaphase",
     opt: ["Prophase", "Metaphase", "Anaphase", "Telophase"],
     explanation: "Die Mitose-Phasen verlaufen in der Reihenfolge: Prophase, Metaphase (Anordnung in der Mitte), Anaphase (Trennung der Chromatiden), Telophase (Kernteilung)."
+  },
+  {
+    q: "Wie viele Kernteilungen finden insgesamt während der Meiose statt?",
+    ans: "2 Kernteilungen",
+    opt: ["1 Kernteilung", "2 Kernteilungen", "3 Kernteilungen", "4 Kernteilungen"],
+    explanation: "Die Meiose verläuft in zwei großen Abschnitten: Meiose I (Reduktionsteilung) und Meiose II (Äquationsteilung). Insgesamt finden 2 Kernteilungen statt."
+  },
+  {
+    q: "Welcher Zustand beschreibt eine Zelle mit zwei homologen (zusammenpassenden) Chromosomensätzen?",
+    ans: "diploid",
+    opt: ["haploid", "diploid", "polyploid", "monosom"],
+    explanation: "Normale menschliche Körperzellen besitzen einen zweifachen (diploiden, 2n) Chromosomensatz. Das bedeutet, jedes Chromosom liegt doppelt vor."
+  },
+  {
+    q: "Was geschieht beim sogenannten 'Crossing-over' während der Meiose?",
+    ans: "Austausch von Genstücken zwischen homologen Chromosomen",
+    opt: [
+      "Austausch von Genstücken zwischen homologen Chromosomen",
+      "Verdopplung der DNA vor der Teilung",
+      "Auflösung der Kernhülle",
+      "Zusammenziehen der Zellmembran"
+    ],
+    explanation: "Das Crossing-over findet in der Prophase I der Meiose statt. Homologe Chromosomen überkreuzen sich und tauschen Stücke aus, was die genetische Vielfalt der Keimzellen erhöht."
   }
 ];
 
@@ -59,8 +126,39 @@ const MENDEL_QUESTIONS = [
       "Die Gesamtheit aller Chromosomen"
     ],
     explanation: "Der Genotyp ist die zugrundeliegende genetische Ausstattung (die Gene). Der Phänotyp ist das tatsächliche, sichtbare Erscheinungsbild eines Organismus (z.B. blaue Augen, rote Blüte)."
+  },
+  {
+    q: "Welches Gesetz beschreibt Mendels 3. Regel (Unabhängigkeitsregel)?",
+    ans: "Merkmale werden unabhängig voneinander vererbt",
+    opt: [
+      "Nachkommen von reinerbigen Eltern sind uniform",
+      "Merkmale spalten sich im Verhältnis 3:1 auf",
+      "Merkmale werden unabhängig voneinander vererbt",
+      "Mischerbige Nachkommen spalten sich 1:2:1 auf"
+    ],
+    explanation: "Mendels 3. Regel besagt, dass verschiedene Merkmale (z.B. Erbsenform und Erbsenfarbe) unabhängig voneinander vererbt und bei der Keimzellenbildung frei kombiniert werden können."
+  },
+  {
+    q: "Was versteht man unter dem Begriff 'Genotyp' in der Genetik?",
+    ans: "Die Gesamtheit der Gene (Erbbild) eines Organismus",
+    opt: [
+      "Das äußere Erscheinungsbild",
+      "Die Gesamtheit der Gene (Erbbild) eines Organismus",
+      "Die Aminosäuresequenz von Proteinen",
+      "Ein Chromosomenfehler"
+    ],
+    explanation: "Der Genotyp ist die Gesamtheit der Erbanlagen eines Organismus (z.B. RR, Rr, rr), unabhängig davon, ob sie im Erscheinungsbild (Phänotyp) sichtbar sind."
+  },
+  {
+    q: "Welche Krankheit wird typischerweise gonosomal (geschlechtsgebunden) und rezessiv auf dem X-Chromosom vererbt?",
+    ans: "Rot-Grün-Sehschwäche",
+    opt: ["Rot-Grün-Sehschwäche", "Down-Syndrom (Trisomie 21)", "Mukoviszidose", "Albinismus"],
+    explanation: "Die Rot-Grün-Sehschwäche und die Bluterkrankheit (Hämophilie) werden rezessiv auf dem X-Chromosom vererbt. Da Männer nur ein X-Chromosom besitzen, sind sie wesentlich häufiger betroffen."
   }
 ];
+
+const MITTEL_TEMPLATES = MITOSIS_MEIOSIS_QUESTIONS;
+const SCHWER_TEMPLATES = MENDEL_QUESTIONS;
 
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -74,91 +172,40 @@ export default {
   description: "DNA-Basenpaarung, Mitose, Meiose und die Mendelschen Vererbungsregeln.",
   
   generateTask(difficulty) {
+    let template;
     if (difficulty === "leicht") {
-      // DNA base pairing
-      const bases = Object.keys(BASE_PAIRS);
-      const chosenBase = bases[randInt(0, bases.length - 1)];
-      const correctPartner = BASE_PAIRS[chosenBase];
-      const opt = [...new Set([correctPartner, ...bases])].slice(0, 4);
-      
-      const question = `Welche komplementäre DNA-Base bindet im Doppelstrang fest an ${chosenBase}?`;
-      const questionHTML = `
-        <p style="font-size: 1.15rem; margin-bottom: 20px;">Welche komplementäre DNA-Base bindet im Doppelstrang fest an <strong>${chosenBase}</strong>?</p>
-      `;
-
-      return {
-        question,
-        questionHTML,
-        checkAnswer(userInput) {
-          return userInput.trim() === correctPartner;
-        },
-        getCorrectAnswer() {
-          return correctPartner;
-        },
-        hint: "Es gibt vier Basen in der DNA. Adenin paart sich immer mit Thymin, Cytosin paart sich immer mit Guanin.",
-        solutionSteps: [
-          `Die richtige Antwort ist: <strong>${correctPartner}</strong>.`,
-          `Die feste Paarungsregel lautet: <br>- A (Adenin) ↔ T (Thymin)<br>- C (Cytosin) ↔ G (Guanin).`
-        ],
-        difficulty,
-        isTextProblem: true,
-        inputPlaceholder: "Option wählen",
-        unit: null,
-        options: opt
-      };
+      template = LEICHT_TEMPLATES[randInt(0, LEICHT_TEMPLATES.length - 1)];
     } else if (difficulty === "mittel") {
-      // Mitosis & Meiosis
-      const template = MITOSIS_MEIOSIS_QUESTIONS[randInt(0, MITOSIS_MEIOSIS_QUESTIONS.length - 1)];
-      const question = template.q;
-      const questionHTML = `<p style="font-size: 1.15rem; margin-bottom: 20px;">${escapeHtml(template.q)}</p>`;
-
-      return {
-        question,
-        questionHTML,
-        checkAnswer(userInput) {
-          return userInput.trim() === template.ans;
-        },
-        getCorrectAnswer() {
-          return template.ans;
-        },
-        hint: "Mitose erzeugt identische Körperzellen (Zellteilung für Wachstum), Meiose halbiert die Chromosomenanzahl für Fortpflanzungszellen.",
-        solutionSteps: [
-          `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
-          template.explanation
-        ],
-        difficulty,
-        isTextProblem: true,
-        inputPlaceholder: "Option wählen",
-        unit: null,
-        options: template.opt
-      };
+      template = MITTEL_TEMPLATES[randInt(0, MITTEL_TEMPLATES.length - 1)];
     } else {
-      // Mendel inheritance rules
-      const template = MENDEL_QUESTIONS[randInt(0, MENDEL_QUESTIONS.length - 1)];
-      const question = template.q;
-      const questionHTML = `<p style="font-size: 1.15rem; margin-bottom: 20px;">${escapeHtml(template.q)}</p>`;
-
-      return {
-        question,
-        questionHTML,
-        checkAnswer(userInput) {
-          return userInput.trim() === template.ans;
-        },
-        getCorrectAnswer() {
-          return template.ans;
-        },
-        hint: "Homozygot bedeutet reinerbig (RR oder rr), heterozygot bedeutet mischerbig (Rr). Dominante Merkmale setzen sich im Phänotyp immer durch.",
-        solutionSteps: [
-          `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
-          template.explanation
-        ],
-        difficulty,
-        isTextProblem: true,
-        inputPlaceholder: "Option wählen",
-        unit: null,
-        options: template.opt
-      };
+      template = SCHWER_TEMPLATES[randInt(0, SCHWER_TEMPLATES.length - 1)];
     }
+
+    const question = template.q;
+    const questionHTML = `<p style="font-size: 1.15rem; margin-bottom: 20px;">${escapeHtml(template.q)}</p>`;
+
+    return {
+      question,
+      questionHTML,
+      checkAnswer(userInput) {
+        return userInput.trim() === template.ans;
+      },
+      getCorrectAnswer() {
+        return template.ans;
+      },
+      hint: difficulty === "leicht" ? "Es gibt feste Paarungsregeln: A-T und C-G. In der RNA ersetzt Uracil das Thymin." :
+            difficulty === "mittel" ? "Mitose dient dem Körperzellen-Wachstum. Meiose ist die Reduktionsteilung zur Keimzellenbildung." :
+            "Denke an homozygote Reinerbigkeit (RR, rr) vs. heterozygote Mischerbigkeit (Rr) und die dominanten Erbgänge.",
+      solutionSteps: [
+        `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
+        template.explanation
+      ],
+      difficulty,
+      isTextProblem: true,
+      inputPlaceholder: "Option wählen",
+      unit: null,
+      options: template.opt
+    };
   }
 };
 

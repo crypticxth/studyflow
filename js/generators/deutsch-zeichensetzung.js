@@ -1,5 +1,5 @@
 /**
- * German Punctuation (Zeichensetzung) Task Generator
+ * German Punctuation (Zeichensetzung) Task Generator (v4.1)
  * Covers: Kommasetzung bei Haupt- und Nebensätzen, Infinitivgruppen, wörtliche Rede.
  */
 
@@ -36,6 +36,39 @@ const LEICHT_TEMPLATES = [
     ],
     ans: "Er geht heute nicht zur Schule, sondern er bleibt im Bett.",
     explanation: "Vor der entgegensetzenden Konjunktion 'sondern' muss immer ein Komma gesetzt werden."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Als wir ankamen, war das Spiel schon vorbei.",
+      "Als wir ankamen war das Spiel schon vorbei.",
+      "Als wir ankamen war, das Spiel schon vorbei.",
+      "Als, wir ankamen war das Spiel schon vorbei."
+    ],
+    ans: "Als wir ankamen, war das Spiel schon vorbei.",
+    explanation: "Der Temporalsatz eingeleitet mit 'Als' ist ein Nebensatz und muss mit einem Komma abgetrennt werden."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Er freut sich, obwohl er die Hausaufgaben noch machen muss.",
+      "Er freut sich obwohl er die Hausaufgaben noch machen muss.",
+      "Er freut sich obwohl, er die Hausaufgaben noch machen muss.",
+      "Er freut sich, obwohl er, die Hausaufgaben noch machen muss."
+    ],
+    ans: "Er freut sich, obwohl er die Hausaufgaben noch machen muss.",
+    explanation: "Die Konjunktion 'obwohl' leitet einen Nebensatz ein und muss mit einem Komma abgetrennt werden."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Wir kaufen Äpfel, Birnen und Kirschen.",
+      "Wir kaufen Äpfel Birnen und Kirschen.",
+      "Wir kaufen Äpfel, Birnen, und Kirschen.",
+      "Wir kaufen, Äpfel Birnen und Kirschen."
+    ],
+    ans: "Wir kaufen Äpfel, Birnen und Kirschen.",
+    explanation: "Bei Aufzählungen werden gleichrangige Wörter durch Kommas getrennt, außer wenn sie durch 'und' verbunden sind."
   }
 ];
 
@@ -72,6 +105,39 @@ const MITTEL_TEMPLATES = [
     ],
     ans: "Sie hatte die Absicht, nächstes Jahr nach Japan zu reisen.",
     explanation: "Wenn eine Infinitivgruppe von einem Substantiv abhängt (hier: 'die Absicht'), muss sie durch ein Komma abgetrennt werden."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Sie versuchte, das schwere Rätsel alleine zu lösen.",
+      "Sie versuchte das schwere Rätsel alleine zu lösen.",
+      "Sie versuchte, das schwere Rätsel alleine, zu lösen.",
+      "Sie versuchte das schwere Rätsel, alleine zu lösen."
+    ],
+    ans: "Sie versuchte, das schwere Rätsel alleine zu lösen.",
+    explanation: "Die Infinitivgruppe hängt von einem Verb ab ('versuchen'). Sie kann durch ein Komma abgetrennt werden, um die Gliederung des Satzes zu verdeutlichen (empfohlen)."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Statt zu arbeiten, las er lieber ein Comic.",
+      "Statt zu arbeiten las er lieber ein Comic.",
+      "Statt, zu arbeiten las er lieber ein Comic.",
+      "Statt zu arbeiten las er lieber, ein Comic."
+    ],
+    ans: "Statt zu arbeiten, las er lieber ein Comic.",
+    explanation: "Infinitivgruppen, die mit 'statt' eingeleitet werden, müssen durch ein Komma abgetrennt werden."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Es ist ungesund, den ganzen Tag nur Limonade zu trinken.",
+      "Es ist ungesund den ganzen Tag nur Limonade zu trinken.",
+      "Es ist ungesund, den ganzen Tag nur Limonade, zu trinken.",
+      "Es ist ungesund den ganzen Tag, nur Limonade zu trinken."
+    ],
+    ans: "Es ist ungesund, den ganzen Tag nur Limonade zu trinken.",
+    explanation: "Wenn eine Infinitivgruppe durch ein hinweisendes Wort (hier das Korrelat 'Es') angekündigt wird, muss sie durch ein Komma abgetrennt werden."
   }
 ];
 
@@ -108,6 +174,39 @@ const SCHWER_TEMPLATES = [
     ],
     ans: "Die Frau, die dort steht und mit dem Mann spricht, ist meine Tante.",
     explanation: "Zwei gleichrangige Relativsätze, die mit 'und' verbunden sind ('die dort steht' und 'mit dem Mann spricht'), erhalten dazwischen kein Komma. Der gesamte Relativkomplex wird jedoch vorne und hinten durch Kommas abgetrennt."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "„Ich komme morgen“, sagte er, „und bringe das Buch mit.“",
+      "„Ich komme morgen“ sagte er „und bringe das Buch mit.“",
+      "„Ich komme morgen,“ sagte er, „und bringe das Buch mit.“",
+      "„Ich komme morgen“, sagte er „und bringe das Buch mit.“"
+    ],
+    ans: "„Ich komme morgen“, sagte er, „und bringe das Buch mit.“",
+    explanation: "Bei einem eingeschobenen Begleitsatz der wörtlichen Rede wird dieser auf beiden Seiten durch Komma abgetrennt. Nach der wörtlichen Rede steht das Komma nach dem Anführungszeichen."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Herr Meier, unser neuer Klassenlehrer, unterrichtet Chemie.",
+      "Herr Meier unser neuer Klassenlehrer, unterrichtet Chemie.",
+      "Herr Meier, unser neuer Klassenlehrer unterrichtet Chemie.",
+      "Herr Meier unser neuer Klassenlehrer unterrichtet Chemie."
+    ],
+    ans: "Herr Meier, unser neuer Klassenlehrer, unterrichtet Chemie.",
+    explanation: "Eine Apposition (Beisatz) wie 'unser neuer Klassenlehrer' muss auf beiden Seiten durch Kommas umschlossen werden."
+  },
+  {
+    text: "Welcher Satz ist bezüglich der Kommasetzung KORREKT?",
+    opt: [
+      "Je schneller wir rennen, desto eher kommen wir an.",
+      "Je schneller wir rennen desto eher kommen wir an.",
+      "Je schneller wir rennen, desto eher, kommen wir an.",
+      "Je schneller, wir rennen desto eher kommen wir an."
+    ],
+    ans: "Je schneller wir rennen, desto eher kommen wir an.",
+    explanation: "Bei der mehrteiligen Konjunktion 'je ... desto' werden die Teilsätze durch ein Komma getrennt."
   }
 ];
 

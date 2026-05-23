@@ -1,6 +1,6 @@
 /**
- * Biology Ecology (Ökologie) Task Generator
- * Covers: Beziehungen (Symbiose/Parasitismus), Nahrungsketten, Ökologische Regeln (Bergmann/Allen).
+ * Biology Ecology (Ökologie) Task Generator (v4.1)
+ * Covers: Beziehungen (Symbiose/Parasitismus), Nahrungsketten, Ökologische Regeln (Bergmann/Allen), Biotop/Biozönose, Lotka-Volterra.
  */
 
 const LEICHT_TEMPLATES = [
@@ -21,6 +21,24 @@ const LEICHT_TEMPLATES = [
     ans: "Produzenten",
     opt: ["Konsumenten", "Destruenten", "Produzenten", "Parasiten"],
     explanation: "Pflanzen sind Produzenten (Erzeuger). Sie wandeln anorganische Stoffe durch Photosynthese in energiereiche organische Stoffe um."
+  },
+  {
+    q: "Wie bezeichnet man den Lebensraum einer Lebensgemeinschaft in der Ökologie?",
+    ans: "Biotop",
+    opt: ["Biotop", "Biozönose", "Ökosphäre", "Nische"],
+    explanation: "Das Biotop ist der unbelebte Lebensraum (z.B. ein See, eine Wiese). Die darin lebende Gemeinschaft der Organismen heißt Biozönose."
+  },
+  {
+    q: "Wie nennt man die Gemeinschaft aller lebenden Organismen in einem bestimmten Lebensraum?",
+    ans: "Biozönose",
+    opt: ["Biotop", "Biozönose", "Ökologische Nische", "Population"],
+    explanation: "Die Biozönose ist die Lebensgemeinschaft aller Tiere, Pflanzen und Mikroorganismen in einem Biotop."
+  },
+  {
+    q: "Welcher Umweltfaktor ist ein typischer 'abiotischer' (unbelebter) Faktor?",
+    ans: "Temperatur",
+    opt: ["Beutetiere", "Konkurrenz", "Krankheitserreger", "Temperatur"],
+    explanation: "Abiotische Faktoren sind physikalische und chemische Einflüsse der unbelebten Umwelt, wie Licht, Temperatur, Wasser und Bodenbeschaffenheit."
   }
 ];
 
@@ -52,6 +70,34 @@ const MITTEL_TEMPLATES = [
       "Sie wird in reine Materie umgewandelt"
     ],
     explanation: "Auf jeder Stufe einer Nahrungskette geht etwa 90% der Energie durch Atmung, Wärmeabgabe und unvollständige Verdauung verloren. Nur ca. 10% werden an die nächste Stufe weitergegeben."
+  },
+  {
+    q: "Welcher Umweltfaktor ist ein typischer 'biotischer' (belebter) Faktor?",
+    ans: "Feinde (Räuber)",
+    opt: ["Lichtstärke", "Feinde (Räuber)", "Boden-pH-Wert", "Luftfeuchtigkeit"],
+    explanation: "Biotische Faktoren gehen von anderen Lebewesen aus, wie Räuber-Beute-Beziehungen, Nahrungskonkurrenz oder Krankheitserreger."
+  },
+  {
+    q: "Wie verändern sich die Populationen von Räuber und Beute im zeitlichen Verlauf laut den Lotka-Volterra-Regeln?",
+    ans: "Sie schwanken periodisch, wobei die Räuberwerte den Beutewerten hinterherhinken",
+    opt: [
+      "Sie bleiben völlig konstant",
+      "Sie schwanken periodisch, wobei die Räuberwerte den Beutewerten hinterherhinken",
+      "Die Beutepopulation stirbt nach kurzer Zeit aus",
+      "Die Räuberpopulation wächst unendlich"
+    ],
+    explanation: "Lotka-Volterra-Regel 1: Die Populationsdichten schwanken periodisch. Dabei folgen die Maxima der Räuber zeitlich verzögert denen der Beute."
+  },
+  {
+    q: "Was beschreibt die 'biologische Schädlingsbekämpfung'?",
+    ans: "Der gezielte Einsatz von natürlichen Feinden eines Schädlings",
+    opt: [
+      "Der Einsatz von chemischen Spritzmitteln",
+      "Das Entfernen von befallenen Pflanzen per Hand",
+      "Der gezielte Einsatz von natürlichen Feinden eines Schädlings",
+      "Die Züchtung resistenter Pflanzenarten"
+    ],
+    explanation: "Bei der biologischen Schädlingsbekämpfung werden gezielt natürliche Feinde eingesetzt, z.B. Schlupfwespen gegen Motten oder Marienkäfer gegen Blattläuse."
   }
 ];
 
@@ -83,6 +129,34 @@ const SCHWER_TEMPLATES = [
       "Die Anzahl aller Raubtiere in einem See"
     ],
     explanation: "Die ökologische Nische ist kein physikalischer Ort, sondern das komplexe System aller biotischen und abiotischen Umweltfaktoren und Ansprüche, die eine bestimmte Art zum Überleben benötigt (ihr 'Beruf' im Ökosystem)."
+  },
+  {
+    q: "Was besagt das 'Konkurrenzausschlussprinzip' in der Ökologie?",
+    ans: "Zwei Arten mit identischen ökologischen Ansprüchen können nicht dauerhaft koexistieren",
+    opt: [
+      "Zwei Arten mit identischen ökologischen Ansprüchen können nicht dauerhaft koexistieren",
+      "Die größere Tierart vertreibt immer die kleinere Tierart",
+      "Pflanzenfresser verdrängen Fleischfresser aus dem Biotop",
+      "Symbiosen brechen bei Nahrungsmangel zusammen"
+    ],
+    explanation: "Konkurrenzausschlussprinzip: Nutzen zwei Arten dieselbe ökologische Nische, steht eine in direkter Konkurrenz zur anderen und wird diese verdrängen oder zum Ausweichen zwingen."
+  },
+  {
+    q: "Wie bezeichnet man den Prozess, bei dem sich Schadstoffe (z.B. Schwermetalle) entlang einer Nahrungskette anreichern?",
+    ans: "Bioakkumulation",
+    opt: ["Eutrophierung", "Fotosynthese", "Bioakkumulation", "Sukzession"],
+    explanation: "Bioakkumulation beschreibt die Anreicherung von schwer abbaubaren Stoffen (wie Quecksilber oder DDT) im Gewebe von Lebewesen, da sie mit jeder Stufe der Nahrungskette konzentrierter aufgenommen werden."
+  },
+  {
+    q: "Was versteht man unter 'Sukzession' in einem Ökosystem?",
+    ans: "Die zeitliche Abfolge von Lebensgemeinschaften nach einer Störung",
+    opt: [
+      "Die zeitliche Abfolge von Lebensgemeinschaften nach einer Störung",
+      "Die Zersetzung von totem Holz durch Pilze",
+      "Das Einwandern einer fremden Tierart (Neozoen)",
+      "Die Zunahme des Salzgehalts im Meerwasser"
+    ],
+    explanation: "Sukzession ist die natürliche Rückkehr und Abfolge von Pflanzen- und Tiergesellschaften in einem Lebensraum nach einer Störung (z.B. Waldbrand oder Kahlschlag) bis hin zum stabilen Klimaxstadium (z.B. Mischwald)."
   }
 ];
 
@@ -123,7 +197,7 @@ export default {
       },
       hint: difficulty === "leicht" ? "Lies dir die Optionen durch. Wenn beide profitieren, ist es eine positive Lebensgemeinschaft." :
             difficulty === "mittel" ? "Denke an den Kreislauf der Natur: Wer baut Blätter ab, wer frisst wen?" :
-            "Denke an Anpassungen an das Klima (Wärmeverlust über Flächen) oder die 'Rolle' einer Art.",
+            "Denke an Anpassungen an das Klima (Wärmeverlust über Körperanhänge oder Volumen) oder die 'Rolle' einer Art.",
       solutionSteps: [
         `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
         template.explanation

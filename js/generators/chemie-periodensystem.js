@@ -1,6 +1,6 @@
 /**
- * Chemistry Periodic Table & Atom Structure (Periodensystem & Atombau) Task Generator
- * Covers: Elementsymbole, Atomaufbau (Protonen, Neutronen, Elektronen), Valenzelektronen.
+ * Chemistry Periodic Table & Atom Structure (Periodensystem & Atombau) Task Generator (v4.1)
+ * Covers: Elementsymbole, Atomaufbau (Protonen, Neutronen, Elektronen), Valenzelektronen, Isotope & Ionen.
  */
 
 const ELEMENTS = [
@@ -13,7 +13,17 @@ const ELEMENTS = [
   { symbol: "N", name: "Stickstoff", group: "Stickstoffgruppe" },
   { symbol: "Cl", name: "Chlor", group: "Halogene" },
   { symbol: "Cu", name: "Kupfer", group: "Nebengruppenelemente" },
-  { symbol: "Au", name: "Gold", group: "Nebengruppenelemente" }
+  { symbol: "Au", name: "Gold", group: "Nebengruppenelemente" },
+  { symbol: "Mg", name: "Magnesium", group: "Erdalkalimetalle" },
+  { symbol: "Al", name: "Aluminium", group: "Borgruppe" },
+  { symbol: "S", name: "Schwefel", group: "Chalkogene" },
+  { symbol: "Si", name: "Silicium", group: "Kohlenstoffgruppe" },
+  { symbol: "P", name: "Phosphor", group: "Stickstoffgruppe" },
+  { symbol: "F", name: "Fluor", group: "Halogene" },
+  { symbol: "Ne", name: "Neon", group: "Edelgase" },
+  { symbol: "K", name: "Kalium", group: "Alkalimetalle" },
+  { symbol: "Ca", name: "Calcium", group: "Erdalkalimetalle" },
+  { symbol: "Zn", name: "Zink", group: "Nebengruppenelemente" }
 ];
 
 const VALENCE_ELECTRONS = [
@@ -33,7 +43,13 @@ const ATOM_CALCULATIONS = [
   { element: "Natrium-23 (Na)", atomicNum: 11, massNum: 23, ask: "Neutronen", ans: 12, explanation: "Neutronen = Massenzahl (23) - Ordnungszahl (11) = 12." },
   { element: "Sauerstoff-16 (O)", atomicNum: 8, massNum: 16, ask: "Neutronen", ans: 8, explanation: "Neutronen = Massenzahl (16) - Ordnungszahl (8) = 8." },
   { element: "Eisen-56 (Fe)", atomicNum: 26, massNum: 56, ask: "Elektronen (in einem neutralen Atom)", ans: 26, explanation: "In einem neutralen Atom ist die Anzahl der Elektronen gleich der Anzahl der Protonen (Ordnungszahl, hier 26)." },
-  { element: "Chlor-35 (Cl)", atomicNum: 17, massNum: 35, ask: "Neutronen", ans: 18, explanation: "Neutronen = Massenzahl (35) - Ordnungszahl (17) = 18." }
+  { element: "Chlor-35 (Cl)", atomicNum: 17, massNum: 35, ask: "Neutronen", ans: 18, explanation: "Neutronen = Massenzahl (35) - Ordnungszahl (17) = 18." },
+  { element: "Kohlenstoff-14 (C)", atomicNum: 6, massNum: 14, ask: "Neutronen", ans: 8, explanation: "Neutronen = Massenzahl (14) - Ordnungszahl (6) = 8 (Isotop des Kohlenstoffs)." },
+  { element: "Uran-235 (U)", atomicNum: 92, massNum: 235, ask: "Protonen", ans: 92, explanation: "Die Protonenanzahl entspricht immer der Ordnungszahl (hier 92)." },
+  { element: "Uran-238 (U)", atomicNum: 92, massNum: 238, ask: "Neutronen", ans: 146, explanation: "Neutronen = Massenzahl (238) - Ordnungszahl (92) = 146." },
+  { element: "Helium-3 (He)", atomicNum: 2, massNum: 3, ask: "Neutronen", ans: 1, explanation: "Neutronen = Massenzahl (3) - Ordnungszahl (2) = 1." },
+  { element: "Natrium-23 (Na)", atomicNum: 11, massNum: 23, ask: "Elektronen (in einem einfach positiv geladenen Na+ Ion)", ans: 10, explanation: "Ein neutrales Natrium-Atom hat 11 Elektronen. Das einfach positiv geladene Natrium-Kation (Na+) hat ein Elektron abgegeben, besitzt also nur noch 10 Elektronen." },
+  { element: "Sauerstoff-16 (O)", atomicNum: 8, massNum: 16, ask: "Elektronen (in einem zweifach negativ geladenen O2- Ion)", ans: 10, explanation: "Ein neutrales Sauerstoff-Atom hat 8 Elektronen. Das zweifach negativ geladene Sauerstoff-Anion (O2-) hat zwei zusätzliche Elektronen aufgenommen, besitzt also 10 Elektronen." }
 ];
 
 function randInt(min, max) {
@@ -68,7 +84,7 @@ export default {
         getCorrectAnswer() {
           return target.name;
         },
-        hint: "Achte auf die Groß- und Kleinschreibung. Oft leitet sich das Symbol vom lateinischen Namen ab (z.B. Natrium = Natrium, Fe = Ferrum).",
+        hint: "Achte auf die Groß- und Kleinschreibung. Oft leitet sich das Symbol vom lateinischen Namen ab (z.B. Fe = Ferrum, Na = Natrium).",
         solutionSteps: [
           `Das Symbol <strong>${target.symbol}</strong> steht für das Element <strong>${target.name}</strong>.`,
           `Es gehört zur Elementgruppe der <em>${target.group}</em>.`
@@ -82,11 +98,11 @@ export default {
     } else if (difficulty === "mittel") {
       // Valence electrons
       const target = VALENCE_ELECTRONS[randInt(0, VALENCE_ELECTRONS.length - 1)];
-      const opt = [1, 2, 4, 6, 7, 8].map(n => `${n} Valenzelektron(en)`);
+      const opt = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `${n} Valenzelektron(en)`);
       const ansString = `${target.e} Valenzelektron(en)`;
       
       // Shuffle options and ensure correct answer is included
-      const shuffledOpt = [...new Set([ansString, ...opt])].slice(0, 4);
+      const shuffledOpt = [...new Set([ansString, ...opt.sort(() => Math.random() - 0.5)])].slice(0, 4);
 
       const question = `Wie viele Valenzelektronen (Außenelektronen) besitzen Elemente der Hauptgruppe ${target.group}?`;
       const questionHTML = `
@@ -102,10 +118,10 @@ export default {
         getCorrectAnswer() {
           return ansString;
         },
-        hint: "Die Hauptgruppennummer im Periodensystem (nach der alten Zählweise I-VIII) gibt direkt die Anzahl der Valenzelektronen an.",
+        hint: "Die Hauptgruppennummer im Periodensystem (nach der neuen Zählweise 1, 2, 13, 14, 15, 16, 17, 18) gibt über ihre Einerstelle direkt die Anzahl der Valenzelektronen an.",
         solutionSteps: [
           `Die richtige Antwort lautet: <strong>${ansString}</strong>.`,
-          `Die Einerstelle der Hauptgruppennummer (1, 2, 13, 14, 15, 16, 17, 18) entspricht der Anzahl der Außenelektronen (z.B. Gruppe 16 hat 6 Außenelektronen).`
+          `Die Einerstelle der Hauptgruppennummer entspricht der Anzahl der Außenelektronen (z.B. Hauptgruppe 17 hat 7 Außenelektronen).`
         ],
         difficulty,
         isTextProblem: true,
@@ -123,15 +139,15 @@ export default {
         `${target.massNum} Teilchen`
       ];
       const ansString = `${target.ans} Teilchen`;
-      const shuffledOpt = [...new Set([ansString, ...options])].slice(0, 4);
+      const shuffledOpt = [...new Set([ansString, ...options.sort(() => Math.random() - 0.5)])].slice(0, 4);
 
       const question = `Ein Atom des Isotops ${target.element} hat die Ordnungszahl ${target.atomicNum} und die Massenzahl ${target.massNum}. Wie viele ${target.ask} hat dieses Atom?`;
       const questionHTML = `
         <p style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">
-          Ein Atom des Isotops <strong>${target.element}</strong> hat die Ordnungszahl <strong>${target.atomicNum}</strong> und die Massenzahl <strong>${target.massNum}</strong>.
+          Ein Atom/Ion des Typs <strong>${target.element}</strong> hat die Ordnungszahl <strong>${target.atomicNum}</strong> und die Massenzahl <strong>${target.massNum}</strong>.
         </p>
         <p style="text-align: center; font-size: 1.15rem; margin-bottom: 20px;">
-          Wie viele <strong>${target.ask}</strong> besitzt dieses Atom?
+          Wie viele <strong>${target.ask}</strong> besitzt dieses Teilchen?
         </p>
       `;
 
@@ -144,11 +160,11 @@ export default {
         getCorrectAnswer() {
           return ansString;
         },
-        hint: "Die Ordnungszahl gibt die Protonen- (und Elektronen-) Anzahl an. Die Massenzahl ist die Summe aus Protonen und Neutronen.",
+        hint: "Die Ordnungszahl gibt die Protonen- (und Elektronen-) Anzahl an. Die Massenzahl ist die Summe aus Protonen und Neutronen. Bei geladenen Ionen ändert sich die Elektronenanzahl!",
         solutionSteps: [
           `Die richtige Antwort ist: <strong>${ansString}</strong>.`,
           target.explanation,
-          `Zusammenfassung:<br>- Ordnungszahl = Protonenanzahl = Elektronenanzahl (im neutralen Atom)<br>- Massenzahl = Protonen + Neutronen`
+          `Zusammenfassung:<br>- Ordnungszahl = Protonenanzahl<br>- Massenzahl = Protonen + Neutronen<br>- Elektronenanzahl = Protonenanzahl (bei neutralen Atomen) bzw. angepasst an die Ionenladung.`
         ],
         difficulty,
         isTextProblem: true,
@@ -159,3 +175,12 @@ export default {
     }
   }
 };
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}

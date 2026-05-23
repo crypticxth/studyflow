@@ -1,6 +1,6 @@
 /**
- * Biology Cell Biology (Zellbiologie) Task Generator
- * Covers: Organellen, Tier- vs. Pflanzenzelle, Photosynthese & Zellatmung.
+ * Biology Cell Biology (Zellbiologie) Task Generator (v4.1)
+ * Covers: Organellen, Tier- vs. Pflanzenzelle, Photosynthese & Zellatmung, Mitose.
  */
 
 const LEICHT_TEMPLATES = [
@@ -21,6 +21,24 @@ const LEICHT_TEMPLATES = [
     ans: "Vakuole",
     opt: ["Zellwand", "Zellmembran", "Vakuole", "Ribosom"],
     explanation: "Die Vakuole (Zellsaftraum) speichert Wasser und Nährstoffe und sorgt für den Zellinnendruck (Turgor)."
+  },
+  {
+    q: "Wie heißt das gallertartige Fluid, das das Innere der Zelle ausfüllt und in dem die Organellen schwimmen?",
+    ans: "Zytoplasma (Zellplasma)",
+    opt: ["Zellsaft", "Zytoplasma (Zellplasma)", "Zellkern", "Chlorophyll"],
+    explanation: "Das Zytoplasma füllt das Innere einer Zelle aus und besteht hauptsächlich aus Wasser, Proteinen und gelösten Nährstoffen."
+  },
+  {
+    q: "Welches Molekül liefert den grünen Farbstoff in Pflanzenblättern und nimmt Sonnenlicht auf?",
+    ans: "Chlorophyll",
+    opt: ["Mitochondrium", "Glucose", "Chlorophyll", "Zellsaft"],
+    explanation: "Chlorophyll (Blattgrün) ist ein Pigment in den Chloroplasten, das rotes und blaues Licht absorbiert, um Photosynthese zu ermöglichen."
+  },
+  {
+    q: "Welche Membran regelt den Stoffaustausch einer tierischen Zelle nach außen?",
+    ans: "Zellmembran",
+    opt: ["Zellwand", "Kernmembran", "Zellmembran", "Vakuolenwand"],
+    explanation: "Die Zellmembran umschließt die Zelle, schützt sie und kontrolliert selektiv, welche Stoffe hinein- und herausgelassen werden."
   }
 ];
 
@@ -42,6 +60,24 @@ const MITTEL_TEMPLATES = [
     ans: "Im Zellkern",
     opt: ["Im Zytoplasma", "In den Ribosomen", "Im Zellkern", "Im Golgi-Apparat"],
     explanation: "Der Zellkern (Nucleus) schützt die DNA und steuert alle lebenswichtigen Prozesse in der Zelle."
+  },
+  {
+    q: "Welches Transportsystem aus Membrankanälen durchzieht das Zytoplasma und ist am Transport von Proteinen und Fetten beteiligt?",
+    ans: "Endoplasmatisches Retikulum (ER)",
+    opt: ["Golgi-Apparat", "Endoplasmatisches Retikulum (ER)", "Mitochondrien", "Zellkern"],
+    explanation: "Das Endoplasmatische Retikulum ist ein weit verzweigtes Kanalsystem, das Proteine faltet und transportiert. Das raue ER besitzt Ribosomen auf der Oberfläche."
+  },
+  {
+    q: "Welche Organellen verdauen zelleigene Abfälle und eingedrungene Fremdkörper?",
+    ans: "Lysosomen",
+    opt: ["Ribosomen", "Lysosomen", "Vakuolen", "Plastiden"],
+    explanation: "Lysosomen enthalten saure Verdauungsenzyme, die beschädigte Zellteile oder Fremdstoffe zersetzen (Verdauungsorganellen)."
+  },
+  {
+    q: "Was versteht man unter 'Turgor' in der Pflanzenphysiologie?",
+    ans: "Zellinnendruck durch die Vakuole",
+    opt: ["Zellinnendruck durch die Vakuole", "Energiegewinnung in den Mitochondrien", "Wachstum der Zellwand", "Sauerstoffabgabe"],
+    explanation: "Der Turgor ist der Flüssigkeitsdruck der Vakuole gegen die Zellwand, der Pflanzenzellen und krautige Pflanzen aufrecht und stabil hält."
   }
 ];
 
@@ -68,6 +104,39 @@ const SCHWER_TEMPLATES = [
     ans: "Golgi-Apparat (Dictyosomen)",
     opt: ["Endoplasmatisches Retikulum", "Golgi-Apparat (Dictyosomen)", "Mitochondrium", "Zellwand"],
     explanation: "Der Golgi-Apparat (bestehend aus Dictyosomen) empfängt Proteine vom ER, modifiziert sie und verpackt sie in Vesikel zum Weitertransport."
+  },
+  {
+    q: "Welche Phasen der Mitose (Zellteilung) ordnet man chronologisch richtig?",
+    ans: "Prophase, Metaphase, Anaphase, Telophase",
+    opt: [
+      "Prophase, Metaphase, Anaphase, Telophase",
+      "Metaphase, Prophase, Telophase, Anaphase",
+      "Anaphase, Telophase, Prophase, Metaphase",
+      "Telophase, Anaphase, Metaphase, Prophase"
+    ],
+    explanation: "Die Mitose gliedert sich in: Prophase (Kondensation), Metaphase (Anordnung), Anaphase (Trennung der Chromatiden) und Telophase (Kernhüllenbildung)."
+  },
+  {
+    q: "Was passiert während der Anaphase der Mitose?",
+    ans: "Die Chromatiden werden zu den entgegengesetzten Polen gezogen",
+    opt: [
+      "Die Kernhülle löst sich auf",
+      "Die Chromosomen ordnen sich in der Äquatorialebene an",
+      "Die Chromatiden werden zu den entgegengesetzten Polen gezogen",
+      "Zwei neue Zellkerne bilden sich"
+    ],
+    explanation: "In der Anaphase trennen sich die Schwesterchromatiden am Zentromer und werden durch die Spindelfasern zu den entgegengesetzten Polen der Zelle bewegt."
+  },
+  {
+    q: "Was beschreibt die Endosymbiontentheorie?",
+    ans: "Mitochondrien und Chloroplasten stammen von urzeitlichen Prokaryoten ab",
+    opt: [
+      "Mitochondrien und Chloroplasten stammen von urzeitlichen Prokaryoten ab",
+      "Tierzellen haben sich direkt aus Pflanzenzellen entwickelt",
+      "Zellkerne sind durch Teilung von Ribosomen entstanden",
+      "Vakuolen entstehen durch Verschmelzung von Lysosomen"
+    ],
+    explanation: "Die Endosymbiontentheorie besagt, dass Mitochondrien und Chloroplasten sich aus frei lebenden Bakterien entwickelten, die von einer Urzelle verschlungen wurden (Endosymbiose)."
   }
 ];
 

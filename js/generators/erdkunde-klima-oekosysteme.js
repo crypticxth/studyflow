@@ -21,6 +21,24 @@ const LEICHT_TEMPLATES = [
     ans: "Stickstoff",
     opt: ["Sauerstoff", "Stickstoff", "Kohlenstoffdioxid", "Argon"],
     explanation: "Unsere Luft besteht zu ca. 78% aus Stickstoff (N₂), zu ca. 21% aus Sauerstoff (O₂) und zu ca. 1% aus Edelgasen sowie Spurengasen wie CO₂."
+  },
+  {
+    q: "Wie viel Prozent Sauerstoff (O₂) enthält unsere normale, trockene Atemluft ungefähr?",
+    ans: "21%",
+    opt: ["78%", "21%", "0,04%", "1%"],
+    explanation: "Die Erdatmosphäre besteht zu ca. 78% aus Stickstoff und zu ca. 21% aus Sauerstoff. Die verbleibenden 1% sind hauptsächlich Argon und andere Spurengase."
+  },
+  {
+    q: "Auf welchem Kontinent befindet sich das größte zusammenhängende tropische Regenwaldgebiet der Erde?",
+    ans: "Südamerika",
+    opt: ["Afrika", "Asien", "Südamerika", "Australien"],
+    explanation: "Das Amazonasbecken in Südamerika beherbergt den größten tropischen Regenwald der Erde. Er erstreckt sich über mehrere Länder, vor allem Brasilien."
+  },
+  {
+    q: "Wie nennt man den durchschnittlichen Zustand der Atmosphäre an einem Ort über einen sehr langen Zeitraum (meist mindestens 30 Jahre)?",
+    ans: "Klima",
+    opt: ["Wetter", "Witterung", "Klima", "Meteorologie"],
+    explanation: "Im Gegensatz zum Wetter (aktueller Zustand) und der Witterung (einige Tage bis eine Jahreszeit) beschreibt das Klima den langfristigen statistischen Mittelwert über Jahrzehnte."
   }
 ];
 
@@ -47,6 +65,24 @@ const MITTEL_TEMPLATES = [
       "Die Erde würde vollständig schmelzen"
     ],
     explanation: "Der natürliche Treibhauseffekt (hauptsächlich durch Wasserdampf und natürliches CO₂) hält einen Teil der Wärmestrahlung zurück. Ohne ihn läge die globale Durchschnittstemperatur bei eisigen -18 °C statt bei lebensfreundlichen +15 °C."
+  },
+  {
+    q: "Wie nennt man den warmen, trockenen Fallwind, der häufig auf der Leeseite der Alpen (z. B. in Bayern oder Österreich) auftritt?",
+    ans: "Föhn",
+    opt: ["Mistral", "Bora", "Föhn", "Passat"],
+    explanation: "Der Föhn entsteht, wenn feuchte Luft an der Luv-Seite des Gebirges aufsteigt und ausregnet. Beim anschließenden Absinken auf der Lee-Seite erwärmt sich die trockene Luft sehr schnell."
+  },
+  {
+    q: "Welches starke Treibhausgas wird in großen Mengen in der Viehhaltung (Rinderzucht), im Reisanbau und beim Schmelzen von Permafrostböden freigesetzt?",
+    ans: "Methan (CH₄)",
+    opt: ["Lachgas (N₂O)", "Methan (CH₄)", "Stickstoff (N₂)", "Fluorchlorkohlenwasserstoffe (FCKW)"],
+    explanation: "Methan (CH₄) is ein sehr wirksames Treibhausgas und trägt maßgeblich zur globalen Erwärmung bei. Seine Treibhauswirkung ist auf 100 Jahre gesehen ca. 28-mal stärker als die von CO₂."
+  },
+  {
+    q: "Wie nennt man die Zone, in der das Kronendach des Regenwalds eine fast geschlossene Schicht bildet und die meiste Biomasse beherbergt?",
+    ans: "Hauptkronendach",
+    opt: ["Strauchschicht", "Krautschicht", "Hauptkronendach", "Urwaldriesen"],
+    explanation: "Das Kronendach liegt in 30 bis 40 Metern Höhe. Es filtert bis zu 90% des Sonnenlichts und bietet Lebensraum für unzählige Tier- und Pflanzenarten."
   }
 ];
 
@@ -73,6 +109,24 @@ const SCHWER_TEMPLATES = [
     ans: "Golfstrom",
     opt: ["Humboldtfstrom", "Golfstrom", "Labradorstrom", "Kalifornienstrom"],
     explanation: "Der Golfstrom transportiert warmes Oberflächenwasser aus dem Golf von Mexiko über den Atlantik nach Europa. Ohne ihn wäre das Klima in England oder Skandinavien deutlich kälter."
+  },
+  {
+    q: "Wie nennt man die Tiefdruckrinne in der Nähe des Äquators, in der die Passatwinde der Nord- und Südhalbkugel aufeinandertreffen?",
+    ans: "Innertropische Konvergenzzone (ITC)",
+    opt: ["Subtropischer Hochdruckgürtel", "Innertropische Konvergenzzone (ITC)", "Polare Ostwindzone", "Westwindzone"],
+    explanation: "Die ITC (Intertropical Convergence Zone) verschiebt sich im Jahresverlauf mit dem Sonnenhöchststand und sorgt durch starke Konvektion für tropische Starkregen."
+  },
+  {
+    q: "Welcher kalte, böige Fallwind weht regelmäßig aus dem Norden durch das französische Rhonetal und kühlt das Mittelmeerklima ab?",
+    ans: "Mistral",
+    opt: ["Mistral", "Scirocco", "Föhn", "Taifun"],
+    explanation: "Der Mistral ist ein typischer Regionalwind in Frankreich. Er entsteht bei hohem Luftdruck über dem Atlantik/Nordfrankreich und tiefem Druck über dem Mittelmeer."
+  },
+  {
+    q: "Welche Umweltfolge droht ariden und semiariden Agrarflächen, wenn sie falsch (z.B. durch zu viel salzhaltiges Grundwasser bei starker Verdunstung) künstlich bewässert werden?",
+    ans: "Bodenversalzung",
+    opt: ["Bodenversalzung", "Desertifikation", "Erosion", "Überdüngung"],
+    explanation: "Bei starker Verdunstung in trockenen Gebieten steigt das Wasser im Boden kapillar auf und verdunstet an der Oberfläche. Die gelösten Salze bleiben zurück und reichern sich an, was den Boden unfruchtbar macht."
   }
 ];
 

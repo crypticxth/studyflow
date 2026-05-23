@@ -1,14 +1,19 @@
 /**
- * Chemistry Acids & Bases (Säuren, Basen & pH-Wert) Task Generator
- * Covers: pH-Skala, Säure/Base-Formeln, Indikatoren, Neutralisationsreaktionen.
+ * Chemistry Acids & Bases (Säuren, Basen & pH-Wert) Task Generator (v4.1)
+ * Covers: pH-Skala, Säure/Base-Formeln, Indikatoren, Neutralisationsreaktionen, pH-Wert-Verdünnung.
  */
 
 const PH_SCALE = [
+  { val: 1, cat: "sauer", explanation: "Ein pH-Wert von 1 zeigt eine extrem starke Säure an. Je kleiner der Wert, desto saurer die Lösung." },
   { val: 2, cat: "sauer", explanation: "Ein pH-Wert unter 7 (hier 2) zeigt eine saure Lösung an. Je kleiner der Wert, desto saurer." },
+  { val: 4, cat: "sauer", explanation: "Ein pH-Wert von 4 liegt unter 7 und ist somit sauer." },
   { val: 5, cat: "sauer", explanation: "Ein pH-Wert von 5 liegt unter 7 und ist somit sauer (schwach sauer)." },
   { val: 7, cat: "neutral", explanation: "Ein pH-Wert von genau 7 ist neutral. Reines Wasser hat diesen pH-Wert." },
+  { val: 8, cat: "alkalisch (basisch)", explanation: "Ein pH-Wert von 8 liegt knapp über 7, die Lösung reagiert also schwach alkalisch." },
   { val: 9, cat: "alkalisch (basisch)", explanation: "Ein pH-Wert über 7 (hier 9) zeigt eine alkalische (basische) Lösung an." },
-  { val: 13, cat: "alkalisch (basisch)", explanation: "Ein pH-Wert von 13 liegt weit über 7, die Lösung ist also stark alkalisch (basisch)." }
+  { val: 11, cat: "alkalisch (basisch)", explanation: "Ein pH-Wert von 11 liegt deutlich über 7, ist also alkalisch." },
+  { val: 13, cat: "alkalisch (basisch)", explanation: "Ein pH-Wert von 13 liegt weit über 7, die Lösung ist also stark alkalisch (basisch)." },
+  { val: 14, cat: "alkalisch (basisch)", explanation: "Ein pH-Wert von 14 ist das Maximum der Skala und kennzeichnet eine extrem starke Base." }
 ];
 
 const MITTEL_TEMPLATES = [
@@ -35,6 +40,24 @@ const MITTEL_TEMPLATES = [
     ans: "Grün",
     opt: ["Rot", "Blau", "Grün", "Gelb"],
     explanation: "Universalindikator zeigt bei einem neutralen pH-Wert von 7 eine grüne Farbe."
+  },
+  {
+    q: "Welche chemische Formel gehört zur 'Kohlensäure'?",
+    ans: "H₂CO₃",
+    opt: ["H₂CO₃", "HNO₃", "HCl", "H₂SO₄"],
+    explanation: "Kohlensäure hat die Formel H₂CO₃. Sie entsteht, wenn das Gas Kohlenstoffdioxid (CO₂) in Wasser gelöst wird."
+  },
+  {
+    q: "Welche chemische Formel gehört zur starken 'Salpetersäure'?",
+    ans: "HNO₃",
+    opt: ["HNO₃", "HCl", "H₂SO₄", "H₃PO₄"],
+    explanation: "Salpetersäure ist eine sehr starke Mineralsäure mit der chemischen Formel HNO₃."
+  },
+  {
+    q: "Welche Farbe nimmt der Universalindikator in einer stark alkalischen (basischen) Lösung (pH 12-14) an?",
+    ans: "Blau / Violett",
+    opt: ["Rot", "Gelb", "Grün", "Blau / Violett"],
+    explanation: "Alkalische Lösungen (Laugen) färben Universalindikatoren blau bis tiefviolett, je nach Konzentration."
   }
 ];
 
@@ -66,6 +89,29 @@ const SCHWER_TEMPLATES = [
     ans: "Kaliumsulfat (K₂SO₄)",
     opt: ["Kaliumchlorid (KCl)", "Kaliumsulfat (K₂SO₄)", "Calciumsulfat (CaSO₄)", "Natriumsulfat (Na₂SO₄)"],
     explanation: "Die Neutralisationsreaktion lautet: H₂SO₄ + 2 KOH → K₂SO₄ (Kaliumsulfat) + 2 H₂O. Das entstehende Salz setzt sich aus dem Kation der Base (K⁺) und dem Anion der Säure (SO₄²⁻) zusammen."
+  },
+  {
+    q: "Welche Ionen sind in wässrigen Lösungen für den basischen (alkalischen) Charakter verantwortlich?",
+    ans: "Hydroxid-Ionen (OH⁻)",
+    opt: ["Hydroxid-Ionen (OH⁻)", "Oxonium-Ionen (H₃O⁺)", "Natrium-Ionen (Na⁺)", "Hydrid-Ionen (H⁻)"],
+    explanation: "Basen spalten in Wasser Hydroxid-Ionen (OH⁻) ab bzw. bilden diese. Sie sorgen für den typischen alkalischen Charakter (pH > 7)."
+  },
+  {
+    q: "Welches Salz entsteht bei der Neutralisation von Salpetersäure (HNO₃) mit Natronlauge (NaOH)?",
+    ans: "Natriumnitrat (NaNO₃)",
+    opt: ["Natriumchlorid (NaCl)", "Natriumnitrat (NaNO₃)", "Kaliumnitrat (KNO₃)", "Natriumsulfat (Na₂SO₄)"],
+    explanation: "Die Neutralisationsreaktion lautet: HNO₃ + NaOH → NaNO₃ (Natriumnitrat) + H₂O. Das Kation kommt von der Base (Na⁺), das Anion von der Säure (NO₃⁻)."
+  },
+  {
+    q: "Wie ändert sich der pH-Wert einer sauren Lösung, wenn man sie mit reinem Wasser stark verdünnt?",
+    ans: "Er nähert sich dem Wert 7 an (steigt)",
+    opt: [
+      "Er sinkt weiter ab",
+      "Er bleibt völlig konstant",
+      "Er nähert sich dem Wert 7 an (steigt)",
+      "Er steigt sofort auf über 12 an"
+    ],
+    explanation: "Durch das Verdünnen einer Säure nimmt die Konzentration an Oxonium-Ionen (H₃O⁺) ab. Dadurch steigt der pH-Wert und nähert sich dem neutralen Wert 7 an, kann diesen aber nie überschreiten."
   }
 ];
 
@@ -127,7 +173,7 @@ export default {
         getCorrectAnswer() {
           return template.ans;
         },
-        hint: "Chlorwasserstoff ist HCl, Natriumhydroxid ist NaOH. Universalindikator zeigt ein Farbspektrum von rot (sauer) über grün (neutral) bis blau (basisch).",
+        hint: "Formeln bekannter Säuren/Basen oder Farbreaktionen bei Indikatoren. Säuren färben rot, Laugen färben blau/violett.",
         solutionSteps: [
           `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
           template.explanation
@@ -152,7 +198,7 @@ export default {
         getCorrectAnswer() {
           return template.ans;
         },
-        hint: "Säuren bilden Oxonium-Ionen, Basen bilden Hydroxid-Ionen. Eine Neutralisation führt zur Vereinigung dieser Ionen zu H₂O, während die Reste ein Salz bilden.",
+        hint: "Neutralisationen vereinigen H₃O⁺ und OH⁻ zu Wasser. Verdünnen vermindert die Konzentration der Ionen, schwächt also die Wirkung ab.",
         solutionSteps: [
           `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
           template.explanation

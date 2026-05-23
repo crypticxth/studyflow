@@ -1,6 +1,6 @@
 /**
- * Chemistry Chemical Reactions (Chemische Reaktionen) Task Generator
- * Covers: Exo-/Endotherm, Ausgleichen von Reaktionsgleichungen, Oxidation/Reduktion.
+ * Chemistry Chemical Reactions (Chemische Reaktionen) Task Generator (v4.1)
+ * Covers: Exo-/Endotherm, Aktivierungsenergie, Massenerhaltung, Ausgleichen von Reaktionsgleichungen, Redoxreaktionen.
  */
 
 const LEICHT_TEMPLATES = [
@@ -26,6 +26,23 @@ const LEICHT_TEMPLATES = [
       "Er verhindert, dass die Reaktion rückwärts abläuft"
     ],
     explanation: "Ein Katalysator beschleunigt eine Reaktion, indem er die nötige Aktivierungsenergie herabsetzt, ohne sich dabei selbst zu verbrauchen."
+  },
+  {
+    q: "Wie nennt man die minimale Energie, die benötigt wird, um eine chemische Reaktion in Gang zu setzen?",
+    ans: "Aktivierungsenergie",
+    opt: ["Reaktionsenthalpie", "Aktivierungsenergie", "Katalysator-Energie", "Bindungsenergie"],
+    explanation: "Die Aktivierungsenergie ist die Barriere, die überwunden werden muss, damit die Ausgangsstoffe miteinander reagieren können."
+  },
+  {
+    q: "Was versteht man unter dem 'Gesetz der Massenerhaltung' bei chemischen Reaktionen?",
+    ans: "Die Gesamtmasse der Produkte ist gleich der Gesamtmasse der Edukte",
+    opt: [
+      "Die Gesamtmasse nimmt im Laufe der Reaktion ab",
+      "Die Gesamtmasse nimmt im Laufe der Reaktion zu",
+      "Die Gesamtmasse der Produkte ist gleich der Gesamtmasse der Edukte",
+      "Masse kann in reine Aktivierungsenergie umgewandelt werden"
+    ],
+    explanation: "Gesetz der Massenerhaltung: Bei einer chemischen Reaktion werden keine Atome vernichtet oder neu erschaffen, sondern nur neu geordnet. Die Gesamtmasse bleibt konstant."
   }
 ];
 
@@ -35,7 +52,7 @@ const EQUATIONS_TEMPLATES = [
     ask: "Welche Zahl muss für 'X' stehen, damit die Gleichung ausgeglichen ist?",
     ans: "2",
     opt: ["1", "2", "3", "4"],
-    explanation: "Auf der linken Seite stehen 4 Wasserstoff-Atome (2 * 2) und 2 Sauerstoff-Atome (1 * 2). Um rechts ebenfalls 4 Wasserstoff- und 2 Sauerstoff-Atome zu erhalten, muss die Zahl 2 vor H₂O stehen."
+    explanation: "Auf der linken Seite stehen 4 Wasserstoff-Atome (2 * 2) und 2 Sauerstoff-Atome. Um rechts ebenfalls 4 Wasserstoff- und 2 Sauerstoff-Atome zu erhalten, muss die Zahl 2 vor H₂O stehen."
   },
   {
     eq: "X Fe + 3 O₂ → 2 Fe₂O₃",
@@ -49,14 +66,35 @@ const EQUATIONS_TEMPLATES = [
     ask: "Welche Zahl muss für 'X' stehen, damit die Gleichung ausgeglichen ist?",
     ans: "2",
     opt: ["1", "2", "3", "4"],
-    explanation: "Rechts stehen insgesamt 4 Sauerstoff-Atome (2 im CO₂ + 2 im H₂O). Links stehen H-Atome (4 im CH₄) bereits ausgeglichen durch 2 H₂O rechts. Um den Sauerstoff auszugleichen, benötigen wir 2 O₂-Moleküle, also X = 2."
+    explanation: "Rechts stehen insgesamt 4 Sauerstoff-Atome (2 im CO₂ + 2 im H₂O). Um den Sauerstoff links auszugleichen, benötigen wir 2 O₂-Moleküle, also X = 2."
   },
   {
     eq: "2 C + O₂ → X CO",
     ask: "Welche Zahl muss für 'X' stehen, damit die Gleichung ausgeglichen ist?",
     ans: "2",
     opt: ["1", "2", "3", "4"],
-    explanation: "Auf der linken Seite haben wir 2 Kohlenstoff-Atome und 2 Sauerstoff-Atome. Um rechts ebenfalls 2 Kohlenstoff- und 2 Sauerstoff-Atome zu haben, muss X = 2 sein (Kohlenstoffmonoxid)."
+    explanation: "Auf der linken Seite haben wir 2 Kohlenstoff-Atome und 2 Sauerstoff-Atome. Um rechts ebenfalls 2 Kohlenstoff- und 2 Sauerstoff-Atome zu haben, muss X = 2 sein."
+  },
+  {
+    eq: "2 C₂H₆ + 7 O₂ → 4 CO₂ + X H₂O",
+    ask: "Welche Zahl muss für 'X' stehen, damit die Gleichung ausgeglichen ist?",
+    ans: "6",
+    opt: ["3", "4", "6", "8"],
+    explanation: "Links haben wir 12 H-Atome (2 * 6) in C₂H₆. Um rechts ebenfalls 12 H-Atome zu bekommen, benötigen wir 6 H₂O, also X = 6."
+  },
+  {
+    eq: "N₂ + 3 H₂ → X NH₃",
+    ask: "Welche Zahl muss für 'X' stehen, damit die Gleichung ausgeglichen ist?",
+    ans: "2",
+    opt: ["1", "2", "3", "4"],
+    explanation: "Aus einem Stickstoffmolekül (N₂) und drei Wasserstoffmolekülen (H₂) entstehen zwei Ammoniakmoleküle (NH₃). Also X = 2."
+  },
+  {
+    eq: "2 Al + 3 Cl₂ → X AlCl₃",
+    ask: "Welche Zahl muss für 'X' stehen, damit die Gleichung ausgeglichen ist?",
+    ans: "2",
+    opt: ["1", "2", "3", "4"],
+    explanation: "Links sind 2 Aluminium-Atome und 6 Chlor-Atome (3 * 2). Rechts benötigen wir ebenfalls 2 Al-Atome und 6 Cl-Atome, was durch 2 AlCl₃ erreicht wird (X = 2)."
   }
 ];
 
@@ -83,6 +121,29 @@ const REDOX_TEMPLATES = [
       "Es nimmt keine aktive Rolle ein"
     ],
     explanation: "Das Eisen entzieht dem Kupferoxid den Sauerstoff (es reduziert das Kupfer) und wird dabei selbst oxidiert. Ein Stoff, der andere reduziert und selbst oxidiert wird, heißt Reduktionsmittel."
+  },
+  {
+    q: "Wie nennt man die gleichzeitig ablaufende Kombination aus Oxidation und Reduktion?",
+    ans: "Redoxreaktion",
+    opt: ["Säure-Base-Reaktion", "Redoxreaktion", "Neutralisation", "Fällungsreaktion"],
+    explanation: "Da freie Elektronen nicht stabil existieren können, findet jede Elektronenabgabe (Oxidation) immer gekoppelt mit einer Elektronenaufnahme (Reduktion) statt. Dies nennt man Redoxreaktion."
+  },
+  {
+    q: "Welcher Stoff dient als 'Oxidationsmittel'?",
+    ans: "Der Stoff, der andere oxidiert und selbst reduziert wird (nimmt Elektronen auf)",
+    opt: [
+      "Der Stoff, der andere oxidiert und selbst reduziert wird (nimmt Elektronen auf)",
+      "Der Stoff, der andere reduziert und selbst oxidiert wird (gibt Elektronen ab)",
+      "Ein Stoff, der den pH-Wert erhöht",
+      "Ein Stoff, der gasförmig entweicht"
+    ],
+    explanation: "Ein Oxidationsmittel oxidiert seinen Reaktionspartner (indem es ihm Elektronen entzieht). Da es selbst Elektronen aufnimmt, wird das Oxidationsmittel dabei reduziert."
+  },
+  {
+    q: "Bei der Reaktion von Natrium mit Chlor zu Kochsalz (NaCl) gibt Natrium ein Elektron ab. Welcher Teilprozess findet bei Natrium statt?",
+    ans: "Oxidation",
+    opt: ["Oxidation", "Reduktion", "Neutralisation", "Fällung"],
+    explanation: "Da Natrium ein Elektron abgibt (Na → Na+ + e-), wird es oxidiert (Oxidation = Elektronenabgabe)."
   }
 ];
 
@@ -112,7 +173,7 @@ export default {
         getCorrectAnswer() {
           return template.ans;
         },
-        hint: "Überlege, ob Wärme hineingeht (endo) oder herauskommt (exo). Ein Beschleuniger, der unverändert bleibt, ist ein Katalysator.",
+        hint: "Überlege, ob Wärme freigesetzt wird (exo) oder zugeführt werden muss (endo). Ein Reizstarter ist die Aktivierungsenergie.",
         solutionSteps: [
           `Die richtige Antwort lautet: <strong>${template.ans}</strong>.`,
           template.explanation
